@@ -1,34 +1,16 @@
 class Solution:
     def isAnagram(self, s: str, t: str) -> bool:
-        d = {}
-        if(len(t) > len(s)):
-            for i in t:
-                if i in d.keys():
-                    d[i] += 1
-                else:
-                    d[i] = 1
+        if len(s) != len(t):
+            return False
 
-            for i in s:
-                if i in d.keys():
-                    d[i] -= 1
+        freq = [0] * 26
 
-            for key, value in d.items():
-                if value > 0:
-                    return False
-        
-        else:
-            for i in s:
-                if i in d.keys():
-                    d[i] += 1
-                else:
-                    d[i] = 1
+        for i in range(len(s)):
+            freq[ord(s[i]) - ord('a')] += 1
+            freq[ord(t[i]) - ord('a')] -= 1
 
-            for i in t:
-                if i in d.keys():
-                    d[i] -= 1
-
-            for key, value in d.items():
-                if value > 0:
-                    return False
+        for i in range(len(freq)):
+            if freq[i] != 0:
+                return False
 
         return True
