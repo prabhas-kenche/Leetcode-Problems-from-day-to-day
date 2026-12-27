@@ -3,14 +3,20 @@ class Solution:
         if len(s) != len(t):
             return False
 
-        freq = [0] * 26
+        h = {}
 
-        for i in range(len(s)):
-            freq[ord(s[i]) - ord('a')] += 1
-            freq[ord(t[i]) - ord('a')] -= 1
+        for c in s:
+            if c in h.keys():
+                h[c] += 1
+            else:
+                h[c] = 1
 
-        for i in range(len(freq)):
-            if freq[i] != 0:
+        for c in t:
+            if c not in h.keys():
                 return False
+            if h[c] == 0:
+                return False
+            h[c] -= 1
 
+            
         return True
