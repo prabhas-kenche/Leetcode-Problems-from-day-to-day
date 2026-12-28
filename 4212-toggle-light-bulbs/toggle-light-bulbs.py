@@ -1,21 +1,13 @@
 class Solution:
     def toggleLightBulbs(self, bulbs: list[int]) -> list[int]:
-        h = {}
+        cnt = [0] * 101
 
         for i in bulbs:
-            if i in h.keys() and h[i] > 0:
-                h[i] -= 1
-            else:
-                h[i] = 1
+            cnt[i] += 1
 
-        a = []
+        ans = []
+        for i in range(1, 101):
+            if cnt[i] & 1:
+                ans.append(i)
 
-        for i in h.keys():
-            if h[i] > 0:
-                a.append(i)
-
-        a = sorted(a)
-
-        return a
-
-        
+        return ans
