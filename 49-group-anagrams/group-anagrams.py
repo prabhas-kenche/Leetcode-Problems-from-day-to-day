@@ -3,13 +3,9 @@ class Solution:
         groups = {}
 
         for s in strs:
-            count = [0] * 26
+            key = "".join(sorted(s))
+            print(key)
 
-            for c in s:
-                count[ord(c) - ord("a")] += 1
-
-            key = tuple(count)
-            
             if key not in groups:
                 groups[key] = []
 
