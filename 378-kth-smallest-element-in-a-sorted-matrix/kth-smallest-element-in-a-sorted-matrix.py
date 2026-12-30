@@ -1,11 +1,27 @@
 class Solution:
     def kthSmallest(self, matrix: list[list[int]], k: int) -> int:
-        arr = []
+        n = len(matrix)
 
-        for i in matrix:
-            for v in i:
-                arr.append(v)
+        low = matrix[0][0]
+        high = matrix[n - 1][n - 1]
 
-        arr.sort()
+        while(low < high):
+            mid = (low + high) // 2
 
-        return arr[k - 1]
+            count = 0
+            j = n - 1
+
+            for i in range(n):
+                while j >= 0 and matrix[i][j] > mid:
+                    j -= 1
+
+                count += j + 1
+
+            if count < k:
+                low = mid + 1
+
+            else:
+                high = mid
+
+        return low
+
